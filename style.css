@@ -1,0 +1,194 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== PAGE-SPECIFIC BACKGROUNDS WITH IMAGES ===== */
+.home-bg {
+  background:
+    linear-gradient(rgba(15,32,39,0.75), rgba(44,83,100,0.85)),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba");
+  background-size: cover;
+  background-position: center;
+}
+
+.comfort-bg {
+  background:
+    linear-gradient(rgba(65,41,90,0.8), rgba(47,7,67,0.9)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+  background-size: cover;
+  background-position: center;
+}
+
+.smile-bg {
+  background:
+    linear-gradient(rgba(252,92,125,0.75), rgba(106,130,251,0.85)),
+    url("https://images.unsplash.com/photo-1499084732479-de2c02d45fc4");
+  background-size: cover;
+  background-position: center;
+}
+
+.exam-bg {
+  background:
+    linear-gradient(rgba(20,30,48,0.85), rgba(36,59,85,0.9)),
+    url("https://images.unsplash.com/photo-1513258496099-48168024aec0");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===== SUBTLE ANIMATED OVERLAY ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 40%),
+    linear-gradient(270deg, rgba(255,255,255,0.12), transparent);
+  animation: flow 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flow {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.3; }
+}
+
+/* ===== STARS / PARTICLES ===== */
+.stars {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 80% 40%, white, transparent),
+    radial-gradient(2px 2px at 50% 80%, white, transparent);  opacity: 0.25;
+  animation: moveStars 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* ===== GLASSMORPHIC CARD ===== */
+.card {
+  position: relative;
+  max-width: 520px;
+  margin: 90px auto;
+  padding: 40px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.05)
+  );
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  text-align: center;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.55),
+    inset 0 0 30px rgba(255,255,255,0.08);
+}
+
+/* ===== TEXT STYLES ===== */
+h1 {
+  font-size: 2.3rem;
+  letter-spacing: 1px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.typing {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* ===== GLOW EFFECTS ===== */
+.glow {
+  color: #ffd1dc;
+  text-shadow:
+    0 0 10px rgba(255,105,180,0.9),
+    0 0 30px rgba(255,20,147,0.7);
+}
+
+.highlight {
+  background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+/* ===== BUTTONS / NAV ===== */
+.nav a,
+button {
+  display: block;
+  margin: 15px auto;
+  padding: 13px 20px;
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  background: linear-gradient(135deg, #ff4d6d, #ff758c);
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255,77,109,0.45);
+  transition: transform 0.3s ease;
+}
+
+.nav a::after,
+button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  transition: 0.7s;
+}
+
+.nav a:hover::after,
+button:hover::after {
+  left: 100%;
+}
+
+.nav a:hover,
+button:hover {
+  transform: scale(1.07);
+}
+
+/* ===== QUOTES ===== */
+.quotes p {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.12);
+  margin: 10px 0;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== BACK LINK ===== */
+.back {
+  display: inline-block;
+  margin-top: 22px;
+  color: #ffb6c1;
+  text-decoration: none;
+  font-size: 15px;
+}
